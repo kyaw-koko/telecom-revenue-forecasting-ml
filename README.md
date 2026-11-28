@@ -73,3 +73,22 @@ Full methodology, visualizations, and financial projections are documented in [`
 ├── KyawZinOo.ipynb     # End-to-end EDA, preprocessing, modeling & segmentation notebook
 ├── report.pdf          # Executive business proposal & slide deck
 └── README.md           # Project documentation
+
+
+---
+
+## Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/kyaw-koko/GCI-bag.git
+   cd GCI-bag
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install pandas numpy matplotlib seaborn scikit-learn xgboost jupyter
+   ```
+
+3. **Run the notebook:**
+   Open `KyawZinOo.ipynb` in Jupyter Notebook or Google Colab and run all cells.
