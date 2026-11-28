@@ -1,55 +1,75 @@
-# AI-Powered Revenue Forecasting & Customer Segmentation
+# Telecom Revenue Forecasting & Customer Segmentation
 
-This repository contains the final project and data science workflow developed for the **GCI World 2026 Final Assignment**. The project builds an end-to-end machine learning pipeline to predict customer monthly revenue, segment customers based on value, and drive targeted retention and marketing strategies in the telecommunications industry.
-
----
-
-## 🚀 Project Overview
-In the highly competitive telecommunications market, acquiring new customers costs significantly more than retaining existing ones[cite: 1]. This project addresses critical business challenges by transforming historical customer usage and demographic data into actionable insights:
-- **Revenue Prediction:** Accurately forecasting a customer's average monthly revenue (`avgrev`) using machine learning.
-- **Customer Segmentation:** Grouping customers into distinct tiers (Platinum, Gold, Silver, Bronze) to optimize marketing spend and VIP support[cite: 1].
-- **Churn Risk Identification:** Detecting early warning signs of customer decline before churn occurs[cite: 1].
+An end-to-end machine learning pipeline developed for the **GCI World 2026 Final Assignment** (Matsuo-Iwasawa Laboratory, The University of Tokyo). This project forecasts customer average monthly revenue (`avgrev`), segments a 100,000+ telecom customer base into actionable value tiers, and outlines data-driven retention and marketing strategies.
 
 ---
 
-## 📊 Dataset
-- **Size:** 100,000+ customer records[cite: 1].
-- **Structure:** Merged from two primary datasets (`Client.csv` and `Record.csv`) on `Customer_ID`[cite: 1].
-- **Features:** Includes usage metrics (minutes of use, calls, roaming), account details, and service data.
+## Project Overview
+
+In the telecommunications industry, customer acquisition costs significantly exceed retention costs. This project transforms historical customer usage and demographic data into three core business capabilities:
+
+- **Revenue Forecasting:** Predicting individual customer average monthly revenue (`avgrev`) using gradient boosting.
+- **Value-Based Customer Segmentation:** Tiering customers into **Platinum, Gold, Silver, and Bronze** segments to optimize marketing spend and VIP support.
+- **Early Churn Risk Detection:** Identifying behavioral indicators of declining usage before customers churn.
 
 ---
 
-## 🛠️ Tech Stack & Libraries
-- **Programming Language:** Python 3.x
+## Dataset
+
+- **Scale:** 100,000+ customer records.
+- **Structure:** Merged from two primary tables (`Client.csv` and `Record.csv`) on `Customer_ID`.
+- **Key Features:** Usage metrics (minutes of use, call frequency, roaming), account tenure, billing details, and service subscriptions.
+
+> **Note:** `Client.csv` is included in this repository. `Record.csv` is omitted due to GitHub's file size limits; place `Record.csv` in the root directory before running the notebook locally.
+
+---
+
+## Methodology & Model Performance
+
+1. **Data Preprocessing & Leakage Prevention:** Merged client and usage datasets, imputed missing values, and removed target-leaking features to ensure realistic generalization.
+2. **Model Training:** Trained a `HistGradientBoostingRegressor` on an 80/20 train-test split.
+3. **Validation Results:**
+   - **Test $R^2$ Score:** `0.8275`
+   - **Train-Test Overfitting Gap:** `0.0446` (demonstrating strong model stability and generalization)
+
+---
+
+## Customer Segmentation Strategy
+
+| Tier | Customer Share | Revenue Contribution & Strategic Focus |
+| :--- | :--- | :--- |
+| **Platinum** | Top 5% | Generates **20% of total revenue**; prioritized for VIP support and proactive retention. |
+| **Gold** | Next 15% | High-value contributors targeted with loyalty programs and plan upgrades. |
+| **Silver** | Next 30% | Mid-tier users targeted with family plans and cross-sell bundles. |
+| **Bronze** | Bottom 50% | Served efficiently through automated, low-cost digital channels. |
+
+---
+
+## Projected Business Impact
+
+Full methodology, visualizations, and financial projections are documented in [`report.pdf`](./report.pdf).
+
+- **+15%** projected lift in monthly revenue
+- **+5%** reduction in churn rate via early risk detection
+- **-20%** reduction in marketing spend by replacing mass campaigns with tier-based targeting
+- **~3x** estimated first-year Return on Investment (ROI)
+
+---
+
+## Tech Stack
+
+- **Language:** Python 3.x
 - **Environment:** Google Colab / Jupyter Notebook
-- **Libraries Used:**
-  - **Data Manipulation:** `pandas`, `numpy`
-  - **Data Visualization:** `matplotlib`, `seaborn`
-  - **Machine Learning & Evaluation:** `scikit-learn`, `xgboost` (utilizing `HistGradientBoostingRegressor`)[cite: 1]
+- **Data Manipulation:** `pandas`, `numpy`
+- **Visualization:** `matplotlib`, `seaborn`
+- **Machine Learning:** `scikit-learn` (`HistGradientBoostingRegressor`), `xgboost`
 
 ---
 
-## 📈 Key Workflow & Methodology
-1. **Data Preprocessing & Cleaning:** Merged client and record datasets, handled missing values, and dropped leaky columns to prevent data leakage.
-2. **Model Training:** Trained a robust `HistGradientBoostingRegressor` model on 80% of the dataset[cite: 1].
-3. **Model Evaluation & Validation:** Achieved an **$R^2$ Score of 0.8275** on the test set with minimal overfitting gap (0.0446), proving high stability and reliability[cite: 1].
-4. **Customer Tiering:** Segmented the customer base into:
-   - **Platinum (Top 5%):** High-value clients generating 20% of total revenue[cite: 1].
-   - **Gold (Next 15%):** Strong contributors requiring loyalty programs and upgrades[cite: 1].
-   - **Silver (Next 30%):** Mid-tier users targeted with family plans and bundles[cite: 1].
-   - **Bronze (Bottom 50%):** Maintained through automated low-cost channels[cite: 1].
+## Repository Structure
 
----
-
-## 💡 Business Impact & ROI
-- **Revenue Lift:** Projected +15% increase in monthly revenue[cite: 1].
-- **Retention Improvement:** +5% reduction in churn rate through early detection[cite: 1].
-- **Marketing Optimization:** -20% reduction in marketing spend by shifting from mass campaigns to targeted outreach[cite: 1].
-- **Overall ROI:** Estimated **3x return on investment** within the first year[cite: 1].
-
----
-
-## ⚙️ How to Run the Code
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/kyaw-koko/GCI-bag.git](https://github.com/kyaw-koko/GCI-bag.git)
+```text
+├── Client.csv          # Customer demographic & account dataset
+├── KyawZinOo.ipynb     # End-to-end EDA, preprocessing, modeling & segmentation notebook
+├── report.pdf          # Executive business proposal & slide deck
+└── README.md           # Project documentation
